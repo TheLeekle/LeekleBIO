@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheLeekle — сайты и боты</title>
+  <meta name="description" content="TheLeekle — разработка сайтов и ботов. Качественно, минималистично, от 500 ₽.">
+  <script>
+    /* Тема ставится до первой отрисовки — без мигания */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = t;
+      } catch (e) { /* приватный режим и т.п. — просто светлая */ }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">
+        <span class="logo__mark">T</span>
+        <span class="logo__text">TheLeekle</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#about" class="nav__link">Обо мне</a>
+        <a href="#works" class="nav__link">Работы</a>
+        <a href="#pricing" class="nav__link">Цены</a>
+        <a href="#contacts" class="nav__link nav__link--cta">Контакты</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Сменить тему">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>
+        </svg>
+      </button>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="top">
+    <div class="container hero__inner">
+      <p class="hero__eyebrow">веб-разработчик · дизайнер</p>
+      <h1 class="hero__title">
+        Привет, я <span class="accent">TheLeekle</span>
+      </h1>
+      <p class="hero__subtitle">
+        Делаю сайты и ботов — простые, быстрые и красивые.
+        Без воды, без шаблонов, с заботой о деталях.
+      </p>
+      <div class="hero__actions">
+        <a href="#pricing" class="btn btn--primary">Смотреть цены</a>
+        <a href="#contacts" class="btn btn--ghost">Написать мне</a>
+      </div>
+      <div class="hero__note">
+        <span class="hero__note-dot"></span>
+        open to work · отвечаю быстро
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Marquee ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>сайты</span><span class="dot">✦</span>
+      <span>боты</span><span class="dot">✦</span>
+      <span>Telegram</span><span class="dot">✦</span>
+      <span>лендинги</span><span class="dot">✦</span>
+      <span>автоматизация</span><span class="dot">✦</span>
+      <span>сайты</span><span class="dot">✦</span>
+      <span>боты</span><span class="dot">✦</span>
+      <span>Telegram</span><span class="dot">✦</span>
+      <span>лендинги</span><span class="dot">✦</span>
+      <span>автоматизация</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ===== About ===== -->
+  <section class="section about" id="about">
+    <div class="container">
+      <p class="section__tag">01 · обо мне</p>
+      <div class="about__grid">
+        <h2 class="section__title about__title">
+          Делаю цифровые вещи,<br>которые <span class="accent">работают</span>
+        </h2>
+        <div class="about__text">
+          <p>
+            Меня зовут TheLeekle. Я занимаюсь разработкой под ключ: придумываю,
+            рисую и собираю сайты, а также делаю умных ботов для Telegram.
+          </p>
+          <p>
+            Ценю минимализм — меньше лишнего, больше смысла.
+            Каждый проект подгоняю под задачу, а не наоборот.
+          </p>
+          <ul class="about__facts">
+            <li><strong>2</strong> направления работы</li>
+            <li><strong>500–10 000 ₽</strong> диапазон цен</li>
+            <li><strong>100%</strong> внимания на детали</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Works ===== -->
+  <section class="section works" id="works">
+    <div class="container">
+      <p class="section__tag">02 · чем могу помочь</p>
+      <h2 class="section__title">Мои работы</h2>
+
+      <div class="cards">
+        <!-- Card 1: Сайты -->
+        <article class="card">
+          <div class="card__visual card__visual--site">
+            <div class="browser">
+              <div class="browser__bar">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="browser__body">
+                <div class="browser__line browser__line--w80"></div>
+                <div class="browser__line browser__line--w55"></div>
+                <div class="browser__line browser__line--w70"></div>
+                <div class="browser__btn"></div>
+              </div>
+            </div>
+            <span class="card__num">01</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Сайты</h3>
+            <p class="card__text">
+              Лендинги, визитки, портфолио и многостраничники.
+              Адаптивный дизайн, быстрая загрузка, всё по вёрстке начисто.
+            </p>
+            <ul class="card__list">
+              <li>Лендинг под ключ</li>
+              <li>Сайт-визитка</li>
+              <li>Дизайн в подарок</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 2: Боты -->
+        <article class="card">
+          <div class="card__visual card__visual--bot">
+            <div class="chat">
+              <div class="chat__msg chat__msg--in">
+                <i class="chat__avatar">Б</i>
+                <p>Привет! Хочу бота для приёма заказов 👋</p>
+              </div>
+              <div class="chat__msg chat__msg--out">
+                <p>Сделаю. Быстро и чисто ✨</p>
+                <i class="chat__avatar chat__avatar--out">Я</i>
+              </div>
+            </div>
+            <span class="card__num">02</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Боты</h3>
+            <p class="card__text">
+              Telegram-боты для бизнеса: приём заказов, рассылки,
+              уведомления, автопомощник. Простые в использовании.
+            </p>
+            <ul class="card__list">
+              <li>Бот для заказов</li>
+              <li>Инлайн-меню и кнопки</li>
+              <li>Подключение к серверу</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Pricing ===== -->
+  <section class="section pricing" id="pricing">
+    <div class="container">
+      <p class="section__tag">03 · цены</p>
+      <h2 class="section__title">Прозрачные цены</h2>
+      <p class="pricing__intro">
+        Диапазон — от <strong>500 ₽</strong> до <strong>10 000 ₽</strong>.
+        Точную стоимость назову после небольшого разговора о задаче.
+      </p>
+
+      <div class="pricing__grid">
+        <article class="price-card">
+          <p class="price-card__name">Быстрый старт</p>
+          <p class="price-card__value">от <strong>500 ₽</strong></p>
+          <ul class="price-card__list">
+            <li>Простенький сайт / базовый бот</li>
+            <li>Срок — 1–3 дня</li>
+            <li>Подходит для теста</li>
+          </ul>
+        </article>
+
+        <article class="price-card price-card--featured">
+          <span class="price-card__badge">популярно</span>
+          <p class="price-card__name">Под ключ</p>
+          <p class="price-card__value">от <strong>3 000 ₽</strong></p>
+          <ul class="price-card__list">
+            <li>Сайт или бот под задачу</li>
+            <li>Дизайн + вёрстка + запуск</li>
+            <li>Правки в течение недели</li>
+          </ul>
+        </article>
+
+        <article class="price-card">
+          <p class="price-card__name">Максимум</p>
+          <p class="price-card__value">до <strong>10 000 ₽</strong></p>
+          <ul class="price-card__list">
+            <li>Сложная логика / интеграции</li>
+            <li>Срок — по договорённости</li>
+            <li>Полное сопровождение</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contacts ===== -->
+  <section class="section contacts" id="contacts">
+    <div class="container">
+      <div class="contacts__panel">
+        <p class="section__tag contacts__tag">04 · контакты</p>
+        <h2 class="contacts__title">Давай сделаем<br>что-нибудь <span class="accent">вместе</span></h2>
+        <p class="contacts__text">
+          Пиши в Telegram — расскажи, что нужно, и я отвечу.
+        </p>
+        <a href="https://t.me/udhow" class="btn btn--primary btn--lg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M21.9 4.1c.2-.9-.7-1.6-1.6-1.3L2.5 9.6c-1 .3-.9 1.8.1 2L8 13.2l1.9 5.2c.3.9 1.5 1.1 2.1.3l2.7-3.5 4.6 3.4c.8.6 2 .2 2.2-.8L21.9 4.1zM9.8 11.9l8.4-5.2-6.6 6.8-1.1 3-1.3-3.3c-.6-1.1-2.2-1.3-3-1.3zm.2 0c-.4-.1.6.1 0 0z"/>
+          </svg>
+          @udhow
+        </a>
+        <div class="contacts__meta">
+          <span>отвечаю быстро</span>
+          <span class="contacts__sep">·</span>
+          <span>торг возможен на большие задачи</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__logo">TheLeekle</span>
+      <span class="footer__copy">© 2026 · сделано с ✦</span>
+      <a href="https://t.me/udhow" class="footer__tg" target="_blank" rel="noopener">@udhow</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
